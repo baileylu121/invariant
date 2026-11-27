@@ -504,11 +504,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794394620,
-        "narHash": "sha256-04j2SqIuh2JNrz5lPcJZT4i7uSJcv20yB+/w3CLudUM=",
+        "lastModified": 1795764870,
+        "narHash": "sha256-OiY9SOodsjOGwMb+hrkIL68S0A8fyhz0l2LTtV7aasw=",
         "owner": "ikawrakow",
         "repo": "ik_llama.cpp",
-        "rev": "883789c25ba93e625bb5266f41f9b73150cf6fa6",
+        "rev": "b945c312369effb54ec4de59bbb7f659651669e4",
         "type": "github"
       },
       "original": {
