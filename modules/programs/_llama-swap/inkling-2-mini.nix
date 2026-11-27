@@ -37,11 +37,11 @@ in
         # No DFlash2 draft: at temp 1.0 it gave code +12%, prose -15%, and needs a finite top-k.
         model = inkling;
 
-        # q4_0 KV doubles KLD vs q8_0 (0.0063 vs 0.0028), so trade context for precision.
-        ctx-size = 131072;
+        # q4_0 KV: KLD 0.0063 vs 0.0028 for q8_0, but twice the context; other types lose the fast decode kernel.
+        ctx-size = 262144;
         swa-compress = true;
-        cache-type-k = "q8_0";
-        cache-type-v = "q8_0";
+        cache-type-k = "q4_0";
+        cache-type-v = "q4_0";
         k-cache-hadamard = true;
         v-cache-hadamard = true;
         flash-attn = "on";
@@ -51,7 +51,7 @@ in
         # Looped core layers are read 3x per token, so they get the spare VRAM; --fit can't express this.
         gpu-layers = 99;
         override-tensor = [
-          "'blk\\.(6|7|8|9)\\.ffn_.*_exps\\.=CUDA0'"
+          "'blk\\.(6|7|8)\\.ffn_.*_exps\\.=CUDA0'"
           "exps=CPU"
         ];
         batch-size = 4096;
