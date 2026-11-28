@@ -36,6 +36,8 @@ let
       graphite-cli
 
       pi-coding-agent
+      deepseek-harness
+      bubblewrap
       claude-code
       inputs.llm-agents.packages.${system}.omp
       inputs.llm-agents.packages.${system}.codex
