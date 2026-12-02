@@ -8,6 +8,7 @@ in
     modules = [
       self.modules.nixos.btrfs-filesystem
       self.modules.nixos.btrfs-impermanence
+      self.modules.nixos.btrfs-maintenance
 
       self.modules.nixos.audio
       self.modules.nixos.networking

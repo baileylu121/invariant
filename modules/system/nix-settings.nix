@@ -36,6 +36,20 @@ _: {
           ];
           auto-allocate-uids = true;
           use-cgroups = true;
+          auto-optimise-store = true;
+          min-free = 20 * 1024 * 1024 * 1024;
+          max-free = 40 * 1024 * 1024 * 1024;
+        };
+
+        gc = {
+          automatic = true;
+          dates = "weekly";
+          options = "--delete-older-than 30d";
+        };
+
+        optimise = {
+          automatic = true;
+          dates = [ "Sun 03:00" ];
         };
       };
 
